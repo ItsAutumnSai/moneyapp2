@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:moneyapp2/presentation/homepage.dart';
+import 'package:moneyapp2/presentation/home_page.dart';
+// import 'package:moneyapp2/presentation/homepage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const Homepage(),
+      home: const HomePage(),
     );
   }
 }

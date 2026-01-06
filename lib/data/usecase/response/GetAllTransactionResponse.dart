@@ -1,10 +1,12 @@
 import 'package:meta/meta.dart';
 import 'dart:convert';
 
+import 'package:moneyapp2/data/model/transactions.dart';
+
 class GetAllTransactionResponse {
   final String status;
   final String message;
-  final List<Datum> data;
+  final List<Transactions> data;
 
   GetAllTransactionResponse({
     required this.status,
@@ -15,7 +17,7 @@ class GetAllTransactionResponse {
   GetAllTransactionResponse copyWith({
     String? status,
     String? message,
-    List<Datum>? data,
+    List<Transactions>? data,
   }) => GetAllTransactionResponse(
     status: status ?? this.status,
     message: message ?? this.message,
@@ -31,7 +33,13 @@ class GetAllTransactionResponse {
       GetAllTransactionResponse(
         status: json["status"],
         message: json["message"],
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromMap(x))),
+        data: json["data"] is List
+            ? List<Transactions>.from(
+                (json["data"] as List).map((x) => Transactions.fromMap(x)),
+              )
+            : json["data"] is Map
+                ? [Transactions.fromMap(json["data"] as Map<String, dynamic>)]
+                : [],
       );
 
   Map<String, dynamic> toMap() => {
@@ -41,7 +49,7 @@ class GetAllTransactionResponse {
   };
 }
 
-class Datum {
+class Transactions {
   final int id;
   final String categoryName;
   final String categoryType;
@@ -52,7 +60,7 @@ class Datum {
   final DateTime createdAt;
   final DateTime updatedAt;
 
-  Datum({
+  Transactions({
     required this.id,
     required this.categoryName,
     required this.categoryType,
@@ -64,7 +72,7 @@ class Datum {
     required this.updatedAt,
   });
 
-  Datum copyWith({
+  Transactions copyWith({
     int? id,
     String? categoryName,
     String? categoryType,
@@ -74,7 +82,7 @@ class Datum {
     dynamic image,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) => Datum(
+  }) => Transactions(
     id: id ?? this.id,
     categoryName: categoryName ?? this.categoryName,
     categoryType: categoryType ?? this.categoryType,
@@ -86,11 +94,12 @@ class Datum {
     updatedAt: updatedAt ?? this.updatedAt,
   );
 
-  factory Datum.fromJson(String str) => Datum.fromMap(json.decode(str));
+  factory Transactions.fromJson(String str) =>
+      Transactions.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
-  factory Datum.fromMap(Map<String, dynamic> json) => Datum(
+  factory Transactions.fromMap(Map<String, dynamic> json) => Transactions(
     id: json["id"],
     categoryName: json["category_name"],
     categoryType: json["category_type"],
